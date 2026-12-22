@@ -1,0 +1,36 @@
+name = "emailparser-access-cf"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+workers_dev = true
+preview_urls = false
+
+[triggers]
+crons = []
+# Email Routing rule (custom address -> this worker) is configured in the
+# Cloudflare dashboard for the zone, same as emailparser-tunnel-cf.
+
+[observability]
+enabled = false
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+persist = true
+invocation_logs = true
+
+[observability.traces]
+enabled = false
+persist = true
+head_sampling_rate = 1
+
+[vars]
+# WAHA session name. The endpoint, API key, destination number, and the
+# allowed hostname suffix are secrets (WA_API_URL, WA_API_KEY, WA_CHAT_ID,
+# ALLOWED_HOST_SUFFIX) — never commit them, so real hostnames stay out of
+# this public repo. ALLOWED_HOST_SUFFIX unset = allow all hostnames.
+WA_SESSION = "default"
+# Require a passing DKIM/DMARC result for notify.cloudflare.com in the
+# Authentication-Results headers. Set to "false" only if real codes stop
+# arriving after a forwarding change.
+REQUIRE_DKIM_PASS = "true"
